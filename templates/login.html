@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <title>Login</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        {% if msg %}<p style="color: green;">{{ msg }}</p>{% endif %}
+        {% if erro %}<div class="alert">{{ erro }}</div>{% endif %}
+        <form action="/login" method="POST">
+            <input type="email" name="email" placeholder="E-mail" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+        <div class="footer-text">Não tem conta? <a href="/cadastro">Cadastre-se</a></div>
+    </div>
+</body>
+</html>
